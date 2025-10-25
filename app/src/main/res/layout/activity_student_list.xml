@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F5F5">
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#2196F3"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📚 QUẢN LÝ SINH VIÊN"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvCurrentUser"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Người dùng: admin"
+            android:textSize="14sp"
+            android:textColor="#E3F2FD"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+    <!-- Thanh tìm kiếm -->
+    <SearchView
+        android:id="@+id/searchView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:queryHint="🔍 Tìm kiếm sinh viên..."
+        android:iconifiedByDefault="false"
+        android:layout_margin="8dp"
+        android:background="@android:color/white"
+        android:elevation="2dp" />
+    <!-- Nút thêm sinh viên -->
+    <Button
+        android:id="@+id/btnAddStudent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="➕ Thêm sinh viên mới"
+        android:textSize="16sp"
+        android:layout_margin="8dp"
+        android:backgroundTint="#4CAF50" />
+    <!-- Thêm FrameLayout bọc RecyclerView -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <!-- Danh sách sinh viên -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+    </FrameLayout>
+    <!-- Footer - Số lượng sinh viên -->
+    <TextView
+        android:id="@+id/tvTotalStudents"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tổng số sinh viên: 0"
+        android:textSize="14sp"
+        android:padding="16dp"
+        android:gravity="center"
+        android:background="#EEEEEE" />
+</LinearLayout>
